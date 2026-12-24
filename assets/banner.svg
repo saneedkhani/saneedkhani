@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" width="880" height="220" role="img" aria-label="Saneed Ullah. Data engineering and machine learning." font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs><pattern id="g" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#E8A33D" stroke-opacity=".07"/></pattern></defs>
+  <rect x=".5" y=".5" width="879" height="219" rx="8" fill="#12141A" stroke="#3A3F4C"/>
+  <rect width="880" height="220" rx="8" fill="url(#g)"/>
+  <text x="40" y="98" font-size="52" font-weight="700" fill="#E9E7E2">Saneed Ullah</text>
+  <text x="40" y="140" font-size="23" fill="#E8A33D">Data engineering and machine learning</text>
+  <text x="40" y="174" font-size="16" fill="#A3A7B3">Final-year Data Science student, FAST-NUCES Islamabad</text>
+</svg>
