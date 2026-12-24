@@ -1,4 +1,4 @@
-"""Builds assets/stats.json and the stats cards from public GitHub data.
+"""Builds assets/stats.json and the activity picture from public GitHub data.
 
 Run daily by .github/workflows/stats.yml. Uses only the standard library.
 """
@@ -7,7 +7,7 @@ import os
 import re
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 
@@ -73,51 +73,41 @@ def collect():
 
 
 THEMES = {
-    "light": {"bg": "#FFFFFF", "line": "#CBD6CE", "text": "#14201A", "muted": "#526058", "green": "#14663F",
-              "levels": ["#E3EAE5", "#A9D3B8", "#62AE80", "#2B8355", "#0E4C2F"]},
-    "dark": {"bg": "#151D18", "line": "#34433A", "text": "#EEF4F0", "muted": "#A9B8AE", "green": "#6FCB97",
-             "levels": ["#243029", "#24553A", "#2F7D52", "#4FAE78", "#9BE3B8"]},
+    "light": {"muted": "#59636E", "line": "#D1D9E0", "blue": "#1D4ED8", "violet": "#7C3AED", "pink": "#C026A3"},
+    "dark": {"muted": "#9198A1", "line": "#3D444D", "blue": "#7AA2FF", "violet": "#A78BFA", "pink": "#F472D0"},
 }
 
 
+def longest_streak(days):
+    best = run = 0
+    for _, count, _ in days:
+        run = run + 1 if count else 0
+        best = max(best, run)
+    return best
+
+
 def svg(s, c):
-    """One card: headline numbers, language bars and the contribution calendar."""
-    out = []
+    """Three numbers side by side, with a ring around the middle one."""
+    streak = longest_streak(s["days"])
 
-    def text(x, y, value, size, fill, extra=""):
-        out.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" {extra}>{escape(str(value))}</text>')
+    def block(x, y, value, label, size, color):
+        return (f'<text x="{x}" y="{y}" font-size="{size}" font-weight="700" fill="{color}">{value}</text>'
+                f'<text x="{x}" y="172" font-size="18" font-weight="600" fill="{color}">{escape(label)}</text>')
 
-    tiles = [(s["repos"], "public repositories"), (s["contributions"], "contributions, last year"),
-             (s["active_days"], "active days, last year"), (len(s["languages"]), "languages used")]
-    for i, (value, label) in enumerate(tiles):
-        x = 32 + i * 212
-        text(x, 66, value, 40, c["green"], 'font-weight="700"')
-        text(x, 92, label, 16, c["muted"])
-    text(32, 142, "Languages, by share of code", 18, c["text"], 'font-weight="700"')
-    top = s["languages"][:5]
-    for i, (name, share) in enumerate(top):
-        y = 172 + i * 27
-        text(32, y, name, 16, c["text"])
-        width = max(4, 560 * share / top[0][1])
-        out.append(f'<rect x="140" y="{y - 12}" width="{width:.1f}" height="14" rx="3" fill="{c["green"]}"/>')
-        text(f"{150 + width:.1f}", y, f"{share}%", 16, c["muted"])
-    text(32, 330, "Contributions, last 12 months", 18, c["text"], 'font-weight="700"')
-    first = date.fromisoformat(s["days"][0][0])
-    for day, _, level in s["days"]:
-        n = (date.fromisoformat(day) - first).days
-        out.append(f'<rect x="{32 + n // 7 * 15.5:.1f}" y="{346 + n % 7 * 15}" width="12" height="12" '
-                   f'rx="2" fill="{c["levels"][level]}"/>')
-    text(32, 476, f"Updated {s['updated']}", 15, c["muted"])
-    label = f"{s['repos']} public repositories, {s['contributions']} contributions in the last year"
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 496" width="880" height="496" role="img" '
-            f'aria-label="{label}" font-family="Segoe UI, Helvetica, Arial, sans-serif">'
-            f'<rect x=".5" y=".5" width="879" height="495" rx="12" fill="{c["bg"]}" stroke="{c["line"]}"/>'
-            + "".join(out) + "</svg>\n")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 210" width="880" height="210" role="img" '
+            f'aria-label="{s["repos"]} public repositories, {s["contributions"]} contributions in the last year, '
+            f'longest streak {streak} days" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">'
+            f'<path d="M300 40V180M580 40V180" stroke="{c["line"]}" stroke-width="1.5"/>'
+            f'<circle cx="440" cy="82" r="56" fill="none" stroke="{c["violet"]}" stroke-width="7"/>'
+            + block(160, 102, s["repos"], "Public repositories", 44, c["blue"])
+            + block(440, 95, s["contributions"], "Contributions", 38, c["violet"])
+            + block(720, 102, streak, "Longest streak, days", 44, c["pink"])
+            + f'<text x="440" y="196" font-size="15" fill="{c["muted"]}">in the last year</text></svg>\n')
 
 
 if __name__ == "__main__":
     stats = collect()  # any failure stops here, so the last good files stay in place
     (ASSETS / "stats.json").write_text(json.dumps(stats, separators=(",", ":")), encoding="utf-8")
     for theme, colors in THEMES.items():
-        (ASSETS / f"stats-{theme}.svg").write_text(svg(stats, colors), encoding="utf-8")
+        (ASSETS / f"activity-{theme}.svg").write_text(svg(stats, colors), encoding="utf-8")
     print({k: v for k, v in stats.items() if k not in ("days", "recent")})

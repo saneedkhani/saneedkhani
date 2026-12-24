@@ -1,33 +1,49 @@
-<a href="https://saneedkhani.github.io/portfolio/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" width="100%" alt="Saneed Ullah. Data engineering and machine learning. Final-year Data Science student, FAST-NUCES Islamabad."></picture></a>
+<div align="center">
 
-<p align="center">
-  <a href="https://saneedkhani.github.io/portfolio/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-website-dark.svg"><img src="assets/button-website-light.svg" width="22%" alt="Website"></picture></a>
-  <a href="https://saneedkhani.github.io/portfolio/frontend/html/projects.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-projects-dark.svg"><img src="assets/button-projects-light.svg" width="22%" alt="Projects"></picture></a>
-  <a href="https://saneedkhani.github.io/portfolio/frontend/html/skills.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-skills-dark.svg"><img src="assets/button-skills-light.svg" width="22%" alt="Skills"></picture></a>
-  <a href="https://www.linkedin.com/in/saneed-ullah-7596352a4/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-linkedin-dark.svg"><img src="assets/button-linkedin-light.svg" width="22%" alt="LinkedIn"></picture></a>
-</p>
+<img src="assets/banner.svg" width="100%" alt="Saneed Ullah. Data Science Student at FAST-NUCES. Data Engineering and Machine Learning.">
 
-## Selected projects
+<img src="assets/typing.svg" width="100%" alt="Building data pipelines and warehouses, training models on satellite images, turning raw data into working apps">
 
-<p align="center">
-  <a href="https://github.com/saneedkhani/meshjoin-realtime-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-meshjoin-dark.svg"><img src="assets/card-meshjoin-light.svg" width="49%" alt="MeshJoin Platform: streams sales rows into a MySQL warehouse"></picture></a>
-  <a href="https://github.com/saneedkhani/GeoCrop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-geocrop-dark.svg"><img src="assets/card-geocrop-light.svg" width="49%" alt="GeoCrop: satellite images to live crop maps"></picture></a>
-  <a href="https://github.com/saneedkhani/brma"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-brma-dark.svg"><img src="assets/card-brma-light.svg" width="49%" alt="BRMA: removing poisoned data from intrusion detection models"></picture></a>
-  <a href="https://github.com/saneedkhani/CroptypeModel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-crop-type-dark.svg"><img src="assets/card-crop-type-light.svg" width="49%" alt="Crop-Type Model: six deep learning models on 34 crop classes"></picture></a>
-  <a href="https://github.com/saneedkhani/ecommerce-store"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-shopwave-dark.svg"><img src="assets/card-shopwave-light.svg" width="49%" alt="ShopWave: Django online store"></picture></a>
-  <a href="https://github.com/saneedkhani/Heartbeat-to-Heatmap"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-heartbeat-dark.svg"><img src="assets/card-heartbeat-light.svg" width="49%" alt="Heartbeat to Heatmap: machine learning on heart data"></picture></a>
-</p>
+<a href="https://github.com/saneedkhani"><img src="https://img.shields.io/badge/GitHub-saneedkhani-1D4ED8?style=for-the-badge&labelColor=0D1117&logo=github&logoColor=white" alt="GitHub: saneedkhani"></a>
+<a href="https://www.linkedin.com/in/saneed-ullah-7596352a4/"><img src="https://img.shields.io/badge/LinkedIn-Saneed%20Ullah-0A66C2?style=for-the-badge&labelColor=0D1117" alt="LinkedIn: Saneed Ullah"></a>
+<a href="https://saneedkhani.github.io/portfolio/"><img src="https://img.shields.io/badge/Website-Portfolio-7C3AED?style=for-the-badge&labelColor=0D1117" alt="Website: Portfolio"></a>
+<a href="https://www.nu.edu.pk/"><img src="https://img.shields.io/badge/FAST--NUCES-Data%20Science-C026A3?style=for-the-badge&labelColor=0D1117" alt="FAST-NUCES: Data Science"></a>
 
-**Try in your browser:** [Weather safety quiz](https://saneedkhani.github.io/weather-quiz-demo/), [School information system](https://saneedkhani.github.io/website/), [Search ranking study](https://saneedkhani.github.io/flyrank-ml-internship/)
+<img src="https://img.shields.io/badge/Focus-Data%20Engineering-1D4ED8?style=flat-square&labelColor=0D1117" alt="Focus: Data Engineering">
+<img src="https://img.shields.io/badge/Focus-Machine%20Learning-7C3AED?style=flat-square&labelColor=0D1117" alt="Focus: Machine Learning">
+<img src="https://img.shields.io/badge/Focus-Data%20Warehousing-C026A3?style=flat-square&labelColor=0D1117" alt="Focus: Data Warehousing">
+<img src="https://img.shields.io/badge/Focus-Remote%20Sensing-1D4ED8?style=flat-square&labelColor=0D1117" alt="Focus: Remote Sensing">
+<img src="https://img.shields.io/badge/Focus-NLP-7C3AED?style=flat-square&labelColor=0D1117" alt="Focus: NLP">
 
-## Skills
+</div>
 
-- **Data engineering:** Python, SQL, MySQL, PostGIS, DuckDB, change data capture, Docker
-- **Machine learning:** PyTorch, scikit-learn, XGBoost, Optuna, SHAP, Keras
-- **Search and language:** FAISS, HNSW, BM25, retrieval-augmented generation
-- **Web and apps:** Django, FastAPI, React, JavaScript, Streamlit
-- **Certificate:** [Meta Back-End Developer](https://coursera.org/verify/professional-cert/4W3OG3MVRKBW)
+---
 
-## GitHub activity
+## About Me
 
-<a href="https://saneedkhani.github.io/portfolio/frontend/html/stats.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg"><img src="assets/stats-light.svg" width="100%" alt="Repositories, contributions, languages and a contribution calendar"></picture></a>
+I am **Saneed Ullah**, a **final-year Data Science student at FAST-NUCES Islamabad**. I work on **data engineering** and **machine learning**, and I like projects that go all the way from raw data to an app people can use:
+
+```txt
+Raw Data → Pipeline → Warehouse → Model → Dashboard
+```
+
+---
+
+## Featured Projects
+
+- **[MeshJoin Platform](https://github.com/saneedkhani/meshjoin-realtime-platform):** streams 541,909 sales rows into a MySQL warehouse in 5.4 minutes
+- **[GeoCrop](https://github.com/saneedkhani/GeoCrop):** turns satellite images into live crop maps (final-year team project)
+- **[BRMA](https://github.com/saneedkhani/brma):** research on removing poisoned data from intrusion detection models
+- **[ShopWave](https://github.com/saneedkhani/ecommerce-store):** Django online store with a REST API and 55 automated tests
+
+See all of them with pictures on **[my website](https://saneedkhani.github.io/portfolio/)**.
+
+---
+
+## GitHub Activity
+
+<div align="center">
+
+<a href="https://saneedkhani.github.io/portfolio/frontend/html/stats.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" width="85%" alt="Public repositories, contributions in the last year and longest streak"></picture></a>
+
+</div>
