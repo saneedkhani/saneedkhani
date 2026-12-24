@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380" width="400" height="380" role="img" aria-label="MeshJoin Platform. Streams 541,909 sales rows into a MySQL warehouse in 5.4 minutes." font-family="Segoe UI, Helvetica, Arial, sans-serif"><clipPath id="c"><path d="M1 13Q1 1 13 1H387Q399 1 399 13V250H1z"/></clipPath><rect x="1" y="1" width="398" height="378" rx="12" fill="#151D18" stroke="#34433A" stroke-width="1.5"/><g clip-path="url(#c)"><svg x="0" y="0" width="400" height="250" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="25" font-weight="600" text-anchor="middle">
+  <rect width="800" height="500" fill="#E4EEE6"/>
+  <g fill="none" stroke="#14663F" stroke-width="4">
+    <path d="M190 105H205Q213 105 213 113V152Q213 160 221 160H226M190 215H205Q213 215 213 207V168Q213 160 221 160H226M380 160H416M570 160H585Q593 160 593 168V242Q593 250 601 250H606M190 385H226M380 385H416M570 385H585Q593 385 593 377V258Q593 250 601 250"/>
+  </g>
+  <g fill="#14663F"><path d="M222 151l14 9-14 9zM412 151l14 9-14 9zM222 376l14 9-14 9zM412 376l14 9-14 9zM602 241l14 9-14 9z"/></g>
+  <g fill="#FFFFFF"><rect x="30" y="62" width="160" height="86" rx="10"/><rect x="30" y="172" width="160" height="86" rx="10"/><rect x="30" y="342" width="160" height="86" rx="10"/></g>
+  <g fill="#14663F"><rect x="236" y="117" width="146" height="86" rx="10"/><rect x="236" y="342" width="146" height="86" rx="10"/></g>
+  <g fill="#F2B632"><rect x="426" y="117" width="146" height="86" rx="10"/><rect x="426" y="342" width="146" height="86" rx="10"/></g>
+  <rect x="616" y="172" width="156" height="156" rx="10" fill="#14201A"/>
+  <g fill="#14201A">
+    <text x="110" y="98">Sales<tspan x="110" dy="31">stream</tspan></text><text x="110" y="208">Master<tspan x="110" dy="31">data</tspan></text><text x="110" y="378">Bank<tspan x="110" dy="31">database</tspan></text>
+    <text x="499" y="153">MySQL<tspan x="499" dy="31">warehouse</tspan></text><text x="499" y="378">DuckDB<tspan x="499" dy="31">history</tspan></text>
+  </g>
+  <g fill="#FFFFFF"><text x="309" y="153">MESHJOIN<tspan x="309" dy="31">in Python</tspan></text><text x="309" y="378">Change<tspan x="309" dy="31">capture</tspan></text><text x="694" y="243">Live<tspan x="694" dy="31">dashboard</tspan></text></g>
+</svg>
+</g><path d="M1 250H399" stroke="#34433A"/><text x="20" y="286" font-size="24" font-weight="700" fill="#EEF4F0">MeshJoin Platform</text><text x="20" y="313" font-size="17" fill="#A9B8AE">Streams 541,909 sales rows into a MySQL</text><text x="20" y="335" font-size="17" fill="#A9B8AE">warehouse in 5.4 minutes.</text><text x="20" y="364" font-size="16" font-weight="600" fill="#6FCB97">Python, MySQL, DuckDB, Docker</text></svg>

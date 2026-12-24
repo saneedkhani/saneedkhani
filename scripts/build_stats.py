@@ -1,4 +1,4 @@
-"""Builds assets/stats.json and assets/stats.svg from public GitHub data.
+"""Builds assets/stats.json and the stats cards from public GitHub data.
 
 Run daily by .github/workflows/stats.yml. Uses only the standard library.
 """
@@ -72,9 +72,16 @@ def collect():
     }
 
 
-def svg(s):
+THEMES = {
+    "light": {"bg": "#FFFFFF", "line": "#CBD6CE", "text": "#14201A", "muted": "#526058", "green": "#14663F",
+              "levels": ["#E3EAE5", "#A9D3B8", "#62AE80", "#2B8355", "#0E4C2F"]},
+    "dark": {"bg": "#151D18", "line": "#34433A", "text": "#EEF4F0", "muted": "#A9B8AE", "green": "#6FCB97",
+             "levels": ["#243029", "#24553A", "#2F7D52", "#4FAE78", "#9BE3B8"]},
+}
+
+
+def svg(s, c):
     """One card: headline numbers, language bars and the contribution calendar."""
-    levels = ["#21252F", "#24504D", "#33766F", "#4FA8A0", "#8FD6CE"]
     out = []
 
     def text(x, y, value, size, fill, extra=""):
@@ -84,32 +91,33 @@ def svg(s):
              (s["active_days"], "active days, last year"), (len(s["languages"]), "languages used")]
     for i, (value, label) in enumerate(tiles):
         x = 32 + i * 212
-        text(x, 62, value, 34, "#E9E7E2", 'font-weight="700"')
-        text(x, 86, label, 13, "#A3A7B3")
-    text(32, 134, "Languages (share of code)", 13, "#E8A33D")
+        text(x, 66, value, 40, c["green"], 'font-weight="700"')
+        text(x, 92, label, 16, c["muted"])
+    text(32, 142, "Languages, by share of code", 18, c["text"], 'font-weight="700"')
     top = s["languages"][:5]
     for i, (name, share) in enumerate(top):
-        y = 160 + i * 25
-        text(32, y, name, 13, "#E9E7E2")
+        y = 172 + i * 27
+        text(32, y, name, 16, c["text"])
         width = max(4, 560 * share / top[0][1])
-        out.append(f'<rect x="140" y="{y - 10}" width="{width:.1f}" height="12" rx="3" fill="#4FA8A0"/>')
-        text(f"{150 + width:.1f}", y, f"{share}%", 13, "#A3A7B3")
-    text(32, 312, "Contributions, last 12 months", 13, "#E8A33D")
+        out.append(f'<rect x="140" y="{y - 12}" width="{width:.1f}" height="14" rx="3" fill="{c["green"]}"/>')
+        text(f"{150 + width:.1f}", y, f"{share}%", 16, c["muted"])
+    text(32, 330, "Contributions, last 12 months", 18, c["text"], 'font-weight="700"')
     first = date.fromisoformat(s["days"][0][0])
     for day, _, level in s["days"]:
         n = (date.fromisoformat(day) - first).days
-        out.append(f'<rect x="{32 + n // 7 * 15.5:.1f}" y="{326 + n % 7 * 15}" width="12" height="12" '
-                   f'rx="2" fill="{levels[level]}"/>')
-    text(32, 452, f"Updated {s['updated']}", 12, "#8B8F9B")
+        out.append(f'<rect x="{32 + n // 7 * 15.5:.1f}" y="{346 + n % 7 * 15}" width="12" height="12" '
+                   f'rx="2" fill="{c["levels"][level]}"/>')
+    text(32, 476, f"Updated {s['updated']}", 15, c["muted"])
     label = f"{s['repos']} public repositories, {s['contributions']} contributions in the last year"
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 472" width="880" height="472" role="img" '
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 496" width="880" height="496" role="img" '
             f'aria-label="{label}" font-family="Segoe UI, Helvetica, Arial, sans-serif">'
-            f'<rect x=".5" y=".5" width="879" height="471" rx="8" fill="#1B1E26" stroke="#3A3F4C"/>'
+            f'<rect x=".5" y=".5" width="879" height="495" rx="12" fill="{c["bg"]}" stroke="{c["line"]}"/>'
             + "".join(out) + "</svg>\n")
 
 
 if __name__ == "__main__":
     stats = collect()  # any failure stops here, so the last good files stay in place
     (ASSETS / "stats.json").write_text(json.dumps(stats, separators=(",", ":")), encoding="utf-8")
-    (ASSETS / "stats.svg").write_text(svg(stats), encoding="utf-8")
+    for theme, colors in THEMES.items():
+        (ASSETS / f"stats-{theme}.svg").write_text(svg(stats, colors), encoding="utf-8")
     print({k: v for k, v in stats.items() if k not in ("days", "recent")})
